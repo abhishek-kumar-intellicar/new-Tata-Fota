@@ -15,12 +15,16 @@ export default defineConfig({
   ],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
   server: {
-    allowedHosts: ["tata-fota.intellicar.io", "localhost", "tatatmlcv.intellicar.io"],
+    allowedHosts: [
+      "tata-fota.intellicar.io",
+      "localhost",
+      "tatatmlcv.intellicar.io",
+    ],
     host: true,
-    port: 11005,
+    port: 5173,
     strictPort: true,
     proxy: {
-      "/api": { 
+      "/api": {
         target: "https://tata-fota.intellicar.io/api/",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),

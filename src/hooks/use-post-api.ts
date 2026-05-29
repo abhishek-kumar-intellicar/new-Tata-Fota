@@ -24,11 +24,13 @@ export function usePostApi<TData = unknown, TResponse = unknown>({
       const isFormData = data instanceof FormData;
 
       const response = await axiosInstance.post<TResponse>(path, data, {
+        // Important: do NOT set Content-Type for FormData.
+        // Browser/axios will add the correct multipart boundary.
         headers: isFormData
           ? undefined
           : { "Content-Type": "application/json" },
       });
-      return response as unknown as TResponse;
+      return response.data;
     },
     onSuccess: (data) => {
       onSuccess?.(data);
