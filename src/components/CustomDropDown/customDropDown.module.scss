@@ -1,0 +1,30 @@
+.containerWrapper {
+  position: relative;
+  width: 100%;
+  .selectContainer {
+    display: flex;
+    align-items: center;
+    width: inherit;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    overflow: hidden;
+
+    .placeholderClass {
+      color: #9c9ea0;
+    }
+  }
+  .childContainer {
+    position: absolute !important;
+    width: 100%;
+    z-index: 22;
+    text-align: left;
+  }
+}
+.errorMessage {
+  color: #f44336;
+  font-size: 14px;
+  margin-top: 4px;
+  margin-left: 10px;
+  text-align: left;
+}

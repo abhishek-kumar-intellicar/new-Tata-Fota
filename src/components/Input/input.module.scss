@@ -1,0 +1,83 @@
+.inputWrapper {
+  width: 100%;
+  .inputContainer {
+    width: 100%;
+    font-family: inherit;
+    border-radius: 16px;
+    padding: 24px;
+    background-color: #f4f4f4 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 72px;
+    position: relative;
+
+    &.err {
+      border: 1px solid rgb(248, 146, 146);
+    }
+
+    p {
+      position: absolute;
+      top: 50%;
+      left: 24px;
+      transform: translateY(-52%);
+      color: #9c9ea0 !important;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 22px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .activePlaceholder {
+      top: 12px;
+      font-size: 14px;
+      transform: translateY(0%);
+      color: #606266 !important;
+    }
+
+    input {
+      margin-top: 5px;
+      width: 100%;
+      border: none;
+      color: #1f1f1f;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: -0.1px;
+      background: transparent;
+      padding: 0;
+
+      &:focus {
+        outline: none;
+      }
+
+      &::placeholder {
+        color: transparent; // Hide native placeholder
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+    }
+  }
+  .errorMessage {
+    color: rgb(253, 37, 37);
+    font-size: 14px;
+    margin-top: 4px;
+    margin-left: 10px;
+    text-align: left;
+  }
+}
+
+.inputContainer.err {
+  border: 1.5px solid rgb(248, 146, 146) !important;
+  background: #fff1f0 !important;
+}
+
+@media (max-width: 374px) {
+  .placeholder {
+    font-size: 12px !important;
+  }
+}

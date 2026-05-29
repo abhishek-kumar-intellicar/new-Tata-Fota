@@ -1,0 +1,25 @@
+.wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  overflow: hidden;
+  height: calc(100vh - 5px);
+  padding: 5px 5px 0px 5px;
+  .sidebarContainer {
+    height: inherit;
+  }
+  .pageLayoutContentContainer {
+    width: calc(100% - 240px);
+    .contentContainer {
+      border-radius: 5px;
+      padding: 5px 0px;
+      min-height: calc(100vh - 75px);
+      max-height: calc(100vh - 75px);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+  }
+}

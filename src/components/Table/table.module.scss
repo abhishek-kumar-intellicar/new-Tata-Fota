@@ -1,0 +1,200 @@
+.tableRoot {
+  border: 1px solid #d9e1ea;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(15, 46, 79, 0.08);
+
+  :global(.ag-root-wrapper) {
+    border: none;
+  }
+
+  :global(.ag-header) {
+    background: #0e2c4a;
+    border-bottom: none;
+  }
+
+  :global(.ag-header-row-column) {
+    background: #0e2c4a;
+  }
+
+  :global(.ag-header-cell) {
+    padding: 0 14px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  :global(.ag-header-cell:last-child) {
+    border-right: none;
+  }
+
+  :global(.ag-header-cell-comp-wrapper) {
+    width: 100%;
+  }
+
+  :global(.ag-header-cell-label) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+    color: #ffffff;
+  }
+
+  :global(.ag-header-cell-text) {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.ag-header-icon),
+  :global(.ag-sort-indicator-icon),
+  :global(.ag-icon) {
+    color: #ffffff;
+  }
+
+  :global(.ag-header-cell-filter-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin-left: auto;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  :global(.ag-header-cell-filter-button:hover),
+  :global(.ag-header-cell-filter-button.ag-filter-active),
+  :global(.ag-header-cell-filtered .ag-header-cell-filter-button) {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.32);
+  }
+
+  :global(.ag-header-cell-menu-button) {
+    display: none;
+  }
+
+  :global(.ag-row) {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1f1f1f;
+    height: 50px !important;
+    border-bottom: 1px solid #e8edf3;
+  }
+
+  :global(.ag-row:nth-child(even)) {
+    background: #f8fafc;
+  }
+
+  :global(.ag-cell) {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    // border-right: 1px solid #eef2f6;
+    overflow: hidden;
+  }
+
+  :global(.ag-cell-wrapper),
+  :global(.ag-cell-value) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.ag-cell:last-child) {
+    border-right: none;
+  }
+
+  :global(.ag-paging-panel) {
+    min-height: 54px;
+    padding: 8px 14px;
+    border-top: 1px solid #e8edf3;
+    color: #516173;
+  }
+
+  :global(.ag-menu) {
+    border: 1px solid #d9e1ea;
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(15, 46, 79, 0.18);
+    overflow: hidden;
+  }
+
+  :global(.ag-menu-header),
+  :global(.ag-filter-toolpanel-header),
+  :global(.ag-filter-wrapper) {
+    background: #ffffff;
+  }
+
+  :global(.ag-text-field-input),
+  :global(.ag-picker-field-wrapper),
+  :global(.ag-input-field-input) {
+    border-radius: 10px;
+    border-color: #d3dbe5;
+  }
+
+  :global(.ag-text-field-input:focus),
+  :global(.ag-picker-field-wrapper:focus-within),
+  :global(.ag-input-field-input:focus) {
+    border-color: #0e2c4a;
+    box-shadow: 0 0 0 3px rgba(17, 60, 103, 0.12);
+  }
+
+  :global(.ag-standard-button) {
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  :global(.ag-standard-button.ag-button-primary) {
+    background: #0e2c4a;
+    border-color: #0e2c4a;
+  }
+}
+
+.tableSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  height: 100%;
+  min-height: 260px;
+  background: #ffffff;
+}
+
+.skeletonHeader,
+.skeletonFilters,
+.skeletonRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.skeletonFilters {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.skeletonBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.skeletonRow {
+  padding: 8px 0;
+}
+
+.skeletonBlock {
+  width: 100%;
+}
