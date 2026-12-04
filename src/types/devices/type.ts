@@ -1,6 +1,9 @@
 export type Device = {
-  deviceid: string;
-  createdat: number;
+  vehno: string;
+  devno: string;
+  vinno: string;
+  modelid: string;
+  modelname: string;
 };
 
 export interface DeviceListResponse {
@@ -11,9 +14,6 @@ export interface DeviceListResponse {
   msg: string;
 }
 
-export type DeviceRow = {
-  id: string;
-  deviceid: string;
-  selectedid: number;
-  createdat: number;
+export type DeviceRow = Device & {
+  files?: string;
 };

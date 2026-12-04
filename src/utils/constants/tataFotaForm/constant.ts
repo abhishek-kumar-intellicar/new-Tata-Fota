@@ -1,13 +1,8 @@
 import type { FormValues } from "../../../types/tataFotaForm/type";
 
 export const initialValues: FormValues = {
-  config_version: 1,
   configType1: {
-    deviceid: "",
-    vin_len: 0,
-    vin: "",
-    vehno_len: 0,
-    veh_no: "",
+    configname: "",
     telemetry_active_timeout: 60000,
     telemetry_inactive_timeout: 60000,
     telemetry_sleep_timeout: 60000,
@@ -61,9 +56,6 @@ export const initialValues: FormValues = {
     will_enable: 1,
     will_qos: 1,
     will_retain: 1,
-    will_topic: "/device/TESTVIN1234567890/MQTTPROTOBUF/deviceJoined",
-    will_msg:
-      '{"vehicleId":"TESTVIN1234567890","deviceId ":"57AD37B5C1675746","protocolVersion":"9.0.0","operatingState":"DISCONNECTED","provisioningState":"NA"}',
     recv_mode: 0,
     send_mode: 0,
     view_mode: 0,
@@ -85,16 +77,5 @@ export const initialValues: FormValues = {
     mqtt_port: 8883,
     username: "",
     password: "",
-    devjoin_topic: "/device/TESTVIN1234567890/MQTTPROTOBUF/deviceJoined",
-    devjoin_topic_rsp: "/device/TESTVIN1234567890/MQTTPROTOBUF/deviceJoinedRsp",
-    devjoin_msg_factory:
-      '{"vehicleId":"TESTVIN1234567890","deviceId ":"57AD37B5C1675746","protocolVersion":"9.0.0","operatingState":"NORMAL","provisioningState":"FACTORY","params":[{"param":"keepalivetime","value":120},{"param":"willretain","value":1},{"param":"pkttimeout","value":5},{"param":"retrytimes","value":3},{"param":"sslenable","value":1}]}',
-    devjoin_msg_provision:
-      '{"vehicleId":"TESTVIN1234567890","deviceId ":"57AD37B5C1675746","protocolVersion":"9.0.0","operatingState":"NORMAL","provisioningState":"PROVISIONED","params":[{"param":"keepalivetime","value":120},{"param":"willretain","value":1},{"param":"pkttimeout","value":5},{"param":"retrytimes","value":3},{"param":"sslenable","value":1}]}',
-    mob_immob_cmd_topic: "/device/TESTVIN1234567890/MQTTINTV1.0/command",
-    mob_immob_status_topic: "/device/TESTVIN1234567890/MQTTINTV1.0/status",
   },
-  caCert: null,
-  clientCert: null,
-  clientKey: null,
 };

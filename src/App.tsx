@@ -6,6 +6,7 @@ import { AnimatePresence } from "framer-motion";
 import Devices from "./pages/Devices";
 import Files from "./pages/Files";
 import TataFotaForm from "./pages/TataFotaForm";
+import Configs from "./pages/Configs";
 
 function App() {
   return (
@@ -32,7 +33,16 @@ function App() {
           />
 
           <Route
-            path="/fota-form/:deviceid"
+            path="/configs"
+            element={
+              <PageLayout>
+                <Configs />
+              </PageLayout>
+            }
+          />
+
+          <Route
+            path="/fota-form"
             element={
               <PageLayout>
                 <TataFotaForm />

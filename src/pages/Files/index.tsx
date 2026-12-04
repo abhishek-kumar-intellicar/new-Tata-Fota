@@ -3,7 +3,7 @@ import { AgGridDataTable } from "../../components/Table";
 import type { ColDef, GroupCellRendererParams } from "@ag-grid-community/core";
 import { usePostApi } from "../../hooks/use-post-api";
 import moment from "moment";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import type {
   ConfigFile,
   FileListResponse,
@@ -23,7 +23,6 @@ import { successToast } from "../../utils/toast";
 
 const Files = () => {
   const { deviceid } = useParams();
-  const navigate = useNavigate();
   const [fileListData, setFileListData] = useState<ConfigFile[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isToggled, setIsToggled] = useState(false);
@@ -248,14 +247,6 @@ const Files = () => {
               }}
             >
               Generate New File
-            </button>
-            {/* fota-form */}
-            <button
-              className="button"
-              type="button"
-              onClick={() => navigate(`/fota-form/${deviceid}`)}
-            >
-              Upload File
             </button>
           </div>
         </div>

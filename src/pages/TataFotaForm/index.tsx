@@ -3,127 +3,55 @@ import CustomInput from "../../components/Input";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import type {
-  FileUploadResponse,
+  ConfigUploadPayload,
+  ConfigUploadResponse,
   FormValues,
 } from "../../types/tataFotaForm/type";
 import { initialValues } from "../../utils/constants/tataFotaForm/constant";
-import { useEffect, useRef } from "react";
 import { usePostApi } from "../../hooks/use-post-api";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Breadcrumb from "../../components/Breadcrumb";
 import { successToast } from "../../utils/toast";
 
 const TataFotaForm = () => {
-  const caCertRef = useRef<HTMLInputElement>(null);
-  const clientCertRef = useRef<HTMLInputElement>(null);
-  const clientKeyRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
-  const { deviceid } = useParams();
-
-  const { action: uploadFileAction, loading: uploadFileLoading } = usePostApi<
-    FormData,
-    FileUploadResponse
-  >({
-    path: `/file/upload/${deviceid}`,
-    onSuccess: (data) => {
-      successToast(data?.msg || "File uploaded successfully");
-      if (data?.msg === "file upload success") {
+  const { action: uploadConfigAction, loading: uploadConfigLoading } =
+    usePostApi<ConfigUploadPayload, ConfigUploadResponse>({
+      path: "/config/upload",
+      onSuccess: (data) => {
+        successToast(data?.msg || "Config uploaded successfully");
         navigate(-1);
-      } else {
-        // toast.error("File upload failed");
-      }
-    },
-    onError: (error) => {
-      console.log(error);
-    },
-  });
+      },
+      onError: (error) => {
+        console.error(error);
+      },
+    });
 
   const formik = useFormik<FormValues>({
     initialValues: initialValues,
-    validationSchema: Yup.object().shape({}),
+    validationSchema: Yup.object().shape({
+      configType1: Yup.object().shape({
+        configname: Yup.string().trim().required("Config name is required"),
+      }),
+    }),
     onSubmit: (values) => {
-      const formData = new FormData();
-      const configval = {
-        config_version: values.config_version,
-        configType1: {
-          ...values.configType1,
-        },
-        configType2: values.configType2,
-        configType3: values.configType3,
-        configType4: values.configType4,
-      };
-      if (
-        values.configType1.deviceid &&
-        values.configType1.vin &&
-        values.configType1.veh_no
-      ) {
-        const configJsonFile = new File(
-          [JSON.stringify(configval, null, 2)],
-          "config.json",
-          { type: "application/json" },
-        );
-        formData.append("config", configJsonFile);
-        formData.append("configmeta", JSON.stringify({ filetype: "config" }));
-      }
-
-      if (values.caCert) {
-        formData.append("ca.crt", values.caCert);
-        formData.append("ca.crtmeta", JSON.stringify({ filetype: "caCert" }));
-      }
-      if (values.clientCert) {
-        formData.append("client.crt", values.clientCert);
-        formData.append(
-          "client.crtmeta",
-          JSON.stringify({ filetype: "clientCert" }),
-        );
-      }
-      if (values.clientKey) {
-        formData.append("client-Key", values.clientKey);
-        formData.append(
-          "client-Keymeta",
-          JSON.stringify({ filetype: "client-key" }),
-        );
-      }
-      for (const [key, value] of formData.entries()) {
-        console.log(key, value);
-      }
-      uploadFileAction(formData);
+      uploadConfigAction({
+        ...values.configType1,
+        configname: values.configType1.configname.trim(),
+        ...values.configType2,
+        ...values.configType3,
+        ...values.configType4,
+      });
     },
   });
 
-  const {
-    handleChange,
-    handleBlur,
-    values,
-    errors,
-    handleSubmit,
-    touched,
-    setFieldValue,
-  } = formik;
-
-  useEffect(() => {
-    if (deviceid) {
-      setFieldValue("configType1.deviceid", deviceid);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deviceid]);
-
-  useEffect(() => {
-    if (values.configType1.vin) {
-      setFieldValue("configType1.vin_len", values.configType1.vin.length);
-    }
-    if (values.configType1.veh_no) {
-      setFieldValue("configType1.vehno_len", values.configType1.veh_no.length);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [values.configType1.vin, values.configType1.veh_no]);
+  const { handleChange, handleBlur, values, errors, handleSubmit, touched } =
+    formik;
 
   return (
     <form onSubmit={handleSubmit} className={styles.tataFotaForm}>
-      <Breadcrumb
-        items={[`Device (${deviceid})`, `File List`, `Upload File`]}
-      />
+      <Breadcrumb items={[`Config List`, `Upload Config`]} />
       <div className={styles.accordionContainer}>
         <div>
           <div className={styles.accordionTitle}>Config Type 1</div>
@@ -131,40 +59,18 @@ const TataFotaForm = () => {
           <div className={styles.inputSection}>
             <CustomInput
               type="text"
-              placeholder="Device ID"
-              // onChange={handleChange}
+              placeholder="Config Name"
+              onChange={handleChange}
               onBlur={handleBlur}
-              value={values.configType1.deviceid}
-              name="configType1.deviceid"
-              errorMessage={errors.configType1?.deviceid}
+              value={values.configType1.configname}
+              name="configType1.configname"
+              errorMessage={errors.configType1?.configname}
               isError={
-                !!errors.configType1?.deviceid &&
-                !!touched.configType1?.deviceid
+                !!errors.configType1?.configname &&
+                !!touched.configType1?.configname
               }
             />
 
-            <CustomInput
-              type="text"
-              placeholder="Vin"
-              onChange={handleChange}
-              onBlur={handleBlur}
-              value={values.configType1.vin}
-              name="configType1.vin"
-              errorMessage={errors.configType1?.vin}
-              isError={!!errors.configType1?.vin && !!touched.configType1?.vin}
-            />
-            <CustomInput
-              type="text"
-              placeholder="Vehicle Number"
-              onChange={handleChange}
-              onBlur={handleBlur}
-              value={values.configType1.veh_no}
-              name="configType1.veh_no"
-              errorMessage={errors.configType1?.veh_no}
-              isError={
-                !!errors.configType1?.veh_no && !!touched.configType1?.veh_no
-              }
-            />
             <CustomInput
               type="number"
               placeholder="Telemetry Active timeout"
@@ -804,32 +710,6 @@ const TataFotaForm = () => {
               }
             />
             <CustomInput
-              type="text"
-              placeholder="will_topic"
-              onChange={handleChange}
-              onBlur={handleBlur}
-              value={values.configType4.will_topic}
-              name="configType4.will_topic"
-              errorMessage={errors.configType4?.will_topic}
-              isError={
-                !!errors.configType4?.will_topic &&
-                !!touched.configType4?.will_topic
-              }
-            />
-            <CustomInput
-              type="text"
-              placeholder="will_msg"
-              onChange={handleChange}
-              onBlur={handleBlur}
-              value={values.configType4.will_msg}
-              name="configType4.will_msg"
-              errorMessage={errors.configType4?.will_msg}
-              isError={
-                !!errors.configType4?.will_msg &&
-                !!touched.configType4?.will_msg
-              }
-            />
-            <CustomInput
               type="number"
               placeholder="recv_mode"
               onChange={handleChange}
@@ -1100,162 +980,12 @@ const TataFotaForm = () => {
                 !!touched.configType4?.password
               }
             />
-            <CustomInput
-              type="text"
-              placeholder="devjoin_topic"
-              onChange={handleChange}
-              onBlur={handleBlur}
-              value={values.configType4.devjoin_topic}
-              name="configType4.devjoin_topic"
-              errorMessage={errors.configType4?.devjoin_topic}
-              isError={
-                !!errors.configType4?.devjoin_topic &&
-                !!touched.configType4?.devjoin_topic
-              }
-            />
-            <CustomInput
-              type="text"
-              placeholder="devjoin_topic_rsp"
-              onChange={handleChange}
-              onBlur={handleBlur}
-              value={values.configType4.devjoin_topic_rsp}
-              name="configType4.devjoin_topic_rsp"
-              errorMessage={errors.configType4?.devjoin_topic_rsp}
-              isError={
-                !!errors.configType4?.devjoin_topic_rsp &&
-                !!touched.configType4?.devjoin_topic_rsp
-              }
-            />
-            <CustomInput
-              type="text"
-              placeholder="devjoin_msg_factory"
-              onChange={handleChange}
-              onBlur={handleBlur}
-              value={values.configType4.devjoin_msg_factory}
-              name="configType4.devjoin_msg_factory"
-              errorMessage={errors.configType4?.devjoin_msg_factory}
-              isError={
-                !!errors.configType4?.devjoin_msg_factory &&
-                !!touched.configType4?.devjoin_msg_factory
-              }
-            />
-            <CustomInput
-              type="text"
-              placeholder="devjoin_msg_provision"
-              onChange={handleChange}
-              onBlur={handleBlur}
-              value={values.configType4.devjoin_msg_provision}
-              name="configType4.devjoin_msg_provision"
-              errorMessage={errors.configType4?.devjoin_msg_provision}
-              isError={
-                !!errors.configType4?.devjoin_msg_provision &&
-                !!touched.configType4?.devjoin_msg_provision
-              }
-            />
-            <CustomInput
-              type="text"
-              placeholder="mob_immob_cmd_topic"
-              onChange={handleChange}
-              onBlur={handleBlur}
-              value={values.configType4.mob_immob_cmd_topic}
-              name="configType4.mob_immob_cmd_topic"
-              errorMessage={errors.configType4?.mob_immob_cmd_topic}
-              isError={
-                !!errors.configType4?.mob_immob_cmd_topic &&
-                !!touched.configType4?.mob_immob_cmd_topic
-              }
-            />
-            <CustomInput
-              type="text"
-              placeholder="mob_immob_status_topic"
-              onChange={handleChange}
-              onBlur={handleBlur}
-              value={values.configType4.mob_immob_status_topic}
-              name="configType4.mob_immob_status_topic"
-              errorMessage={errors.configType4?.mob_immob_status_topic}
-              isError={
-                !!errors.configType4?.mob_immob_status_topic &&
-                !!touched.configType4?.mob_immob_status_topic
-              }
-            />
           </div>
         </div>
       </div>
 
-      <div className={styles.accordionContainer}>
-        <div className={styles.accordionTitle}>
-          CA-Certificate
-          {/* ca - cert; client - cert; clinet - key; */}
-        </div>
-
-        <div className={styles.inputSection}>
-          <div
-            className={styles.fileUploadContainer}
-            onClick={() => caCertRef.current?.click()}
-          >
-            <input
-              type="file"
-              className="hidden"
-              ref={caCertRef}
-              accept=".pem,.crt,.cer"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                setFieldValue("caCert", file ?? null);
-              }}
-            />
-            {values.caCert?.name ?? "Click to upload File"}
-          </div>
-        </div>
-      </div>
-
-      <div className={styles.accordionContainer}>
-        <div className={styles.accordionTitle}>Client-Certificate</div>
-
-        <div className={styles.inputSection}>
-          <div
-            className={styles.fileUploadContainer}
-            onClick={() => clientCertRef.current?.click()}
-          >
-            <input
-              type="file"
-              className="hidden"
-              ref={clientCertRef}
-              accept=".pem,.crt,.cer"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                setFieldValue("clientCert", file ?? null);
-              }}
-            />
-            {values.clientCert?.name ?? "Click to upload File"}
-          </div>
-        </div>
-      </div>
-
-      <div className={styles.accordionContainer}>
-        <div className={styles.accordionTitle}>Client-Key</div>
-
-        <div className={styles.inputSection}>
-          <div
-            className={styles.fileUploadContainer}
-            onClick={() => clientKeyRef.current?.click()}
-          >
-            <input
-              type="file"
-              className="hidden"
-              ref={clientKeyRef}
-              accept=".pem,.key"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                setFieldValue("clientKey", file ?? null);
-              }}
-            />
-            {values.clientKey?.name ?? "Click to upload File"}
-          </div>
-        </div>
-      </div>
-
-      <button type="submit" disabled={uploadFileLoading} className="button">
-        Upload
+      <button type="submit" disabled={uploadConfigLoading} className="button">
+        Upload Config
       </button>
     </form>
   );

@@ -1,11 +1,6 @@
 export interface FormValues {
-  config_version: number;
   configType1: {
-    deviceid: string;
-    vin: string;
-    vin_len: number;
-    veh_no: string;
-    vehno_len: number;
+    configname: string;
     telemetry_active_timeout: number;
     telemetry_inactive_timeout: number;
     telemetry_sleep_timeout: number;
@@ -62,8 +57,6 @@ export interface FormValues {
     will_enable: number;
     will_qos: number;
     will_retain: number;
-    will_topic: string;
-    will_msg: string;
     recv_mode: number;
     send_mode: number;
     view_mode: number;
@@ -85,36 +78,18 @@ export interface FormValues {
     mqtt_port: number;
     username: string;
     password: string;
-    devjoin_topic: string;
-    devjoin_topic_rsp: string;
-    devjoin_msg_factory: string;
-    devjoin_msg_provision: string;
-    mob_immob_cmd_topic: string;
-    mob_immob_status_topic: string;
   };
-
-  caCert: File | null;
-  clientCert: File | null;
-  clientKey: File | null;
 }
 
-export type FileUploadResponse = {
-  err: null;
+export type ConfigUploadPayload = FormValues["configType1"] &
+  FormValues["configType2"] &
+  FormValues["configType3"] &
+  FormValues["configType4"];
+
+export type ConfigUploadResponse = {
+  err: null | string;
   data: {
-    Err: null;
-    Data: {
-      CreatedAt: number;
-      FileName: string;
-      FileSize: number;
-      FileHash: string;
-      IsActive: boolean;
-      FileMeta: {
-        fileType?: string;
-        filetype?: string;
-      };
-      UpdatedAt: null;
-    } | null;
-    Msg: string;
+    configname: string;
   } | null;
   msg: string;
 };
